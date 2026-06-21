@@ -1,0 +1,68 @@
+  <div id="admin-content">
+      <div class="container">
+          <div class="row">
+              <div class="col-md-10">
+                <h1 class="admin-heading"><i class="fa fa-users"></i> All Users</h1>
+              </div>
+              <div class="col-md-2">
+                <a class="add-new mb-2" href="/admin/add-user">add user</a>
+              </div>
+              <div class="col-md-12">
+                <div id="usersTable">
+
+                </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+<!-- Tabulator Js File  -->
+<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+<script>
+  const tableData = <%- JSON.stringify(users) %>;
+
+  var table = new Tabulator("#usersTable", {
+    data:tableData,
+    layout:"fitColumns",
+    pagination:true,
+    paginationSize:10,
+    paginationSizeSelector:[5,10,15,20],
+    movableColumns:true,
+    resizableRows:true,
+    columns:[
+      {title:"S.No.", formatter:"rownum", width:50, align:"center", headerSort:false},
+      {title:"Full Name", field:"fullname", headerFilter:"input"},
+      {title:"User Name", field:"username", headerFilter:"input"},
+      {title:"Role", field:"role", headerFilter:"input"},
+      {title:"Actions", formatter: function(cell, formatterParams, onRendered){
+        return `
+          <a href="/admin/update-user/${cell.getData()._id}" class="btn btn-primary col-sm"><i class='fa fa-edit'></i></a> 
+          <a onclick="deleteUsers('${cell.getData()._id}')" class="btn btn-danger col-sm"><i class='fa fa-trash-o'></i></a>
+        `
+      }},
+      
+    ]
+});
+
+// Delete Users
+async function deleteUsers(id){ 
+  try {
+    if(confirm("Are you sure to delete this user ?")){
+      const response = await fetch(`/admin/delete-user/${id}`, {
+          method: "DELETE",
+      });
+      if(response.ok){
+        window.location.reload();
+      }
+      if(response.status === 400){
+        const data = await response.json();
+        alert(data.message)
+      }
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+</script>
+

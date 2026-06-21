@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Success</title>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center">Payment Success</h2>
+        <p class="text-center">Your payment has been successfully completed.</p><br><br>
+        <h3>Payment ID: <span id="payid"></span></h3>
+        <a href="/">Go Back</a>
+    </div>
+
+<script>
+    const paymentId = new URLSearchParams(window.location.search).get('paymentId');
+    document.getElementById('payid').textContent = paymentId;
+</script> 
+</body>
+</html>

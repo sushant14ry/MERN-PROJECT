@@ -1,0 +1,23 @@
+<%- include('header') %>
+
+    <h1><%= title  %></h1>
+    <p>
+      JavaScript code in simple, straightforward scriptlet tags. Just write
+      JavaScript that emits the HTML you want, and get the job done!JavaScript
+      code in simple, straightforward scriptlet tags. Just write JavaScript that
+      emits the HTML you want, and get the job done!
+    </p>
+    <% if(message){ %>
+        <h2><%= message  %></h2>
+    <% } else { %>
+      <span>There is No message</span>
+    <% } %>
+
+    <hr>
+    <ul>
+      <% items.forEach(item => { %>
+          <li><%= item _%></li>
+      <% }) %>
+    </ul>
+<%- include('footer') %>
+

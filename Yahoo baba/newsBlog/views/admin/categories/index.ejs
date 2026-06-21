@@ -1,0 +1,68 @@
+<div id="admin-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10">
+                <h1 class="admin-heading"><i class="fa fa-gears"></i> All Categories</h1>
+            </div>
+            <div class="col-md-2">
+                <a class="add-new" href="/admin/add-categories">add category</a>
+            </div>
+            
+            <!-- // Table Section Start  -->
+             <div class="col-md-12">
+                <div id="categoriesTable">
+
+                </div>
+             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabulator Js File  -->
+<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+<script>
+  const tableData = <%- JSON.stringify(categories) %>;
+
+  var table = new Tabulator("#categoriesTable", {
+    data:tableData,
+    layout:"fitColumns",
+    pagination:true,
+    paginationSize:10,
+    paginationSizeSelector:[5,10,15,20],
+    movableColumns:true,
+    resizableRows:true,
+    columns:[
+      {title:"S.No.", formatter:"rownum", width:50, align:"center", headerSort:false},
+      {title:"Categories Name", field:"name", headerFilter:"input"},
+      {title:"Slugs", field:"slug", headerFilter:"input"},
+      {title:"Actions", formatter: function(cell, formatterParams, onRendered){
+        return `
+          <a href="/admin/update-categories/${cell.getData()._id}" class="btn btn-primary col-sm"><i class='fa fa-edit'></i></a> 
+          <a onclick="deleteCategories('${cell.getData()._id}')" class="btn btn-danger col-sm"><i class='fa fa-trash-o'></i></a>
+        `
+      }},
+      
+    ]
+});
+
+// Delete Users
+async function deleteCategories(id){ 
+    try {
+        if(confirm("Are you sure to delete this Categories ?")){
+        const response = await fetch(`/admin/delete-categories/${id}`, {
+            method: "DELETE",
+        });
+        if(response.ok){
+            window.location.reload();
+        }
+         if(response.status === 400){
+            const data = await response.json();
+            alert(data.message);
+        }
+        }
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+</script>

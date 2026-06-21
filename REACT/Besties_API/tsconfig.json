@@ -1,0 +1,13 @@
+{
+    "compilerOptions":{
+        "target":"ES2020",
+        "module":"CommonJs",
+        "strict":true,
+        "esModuleInterop":true,
+        "skipLibCheck":true,
+        "forceConsistentCasingInFileNames":true,
+        "outDir":"./dist"
+    },
+    "includes":["src"],
+    "exclude":["node_modules"]
+}

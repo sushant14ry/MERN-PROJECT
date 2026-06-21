@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Email</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+</head>
+<body>
+ <div class="row">
+    <div class="col-8 m-auto">
+        <h2 class="mb-3">SMS Pages</h2>
+        <form action="/send_sms" method="post">
+        <div class="form-group">
+            <label >Enter Mobile Number</label>
+            <input type="text" class="form-control" name="to" >
+        </div>
+        <div class="form-group">
+            <label >Message</label>
+            <textarea class="form-control" name="message"></textarea>
+        </div>
+        <input type="submit" class="btn btn-primary" value="Submit">
+        </form>
+    </div>
+ </div>
+
+</body>
+</html>

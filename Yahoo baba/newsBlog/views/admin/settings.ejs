@@ -1,0 +1,44 @@
+  <div id="admin-content">
+      <div class="container">
+          <div class="row">
+              <div class="col-md-12">
+                <h1 class="admin-heading"><i class="fa fa-cog"></i> Settings</h1>
+              </div>
+              <div class="col-md-6 mx-auto">
+                  <div class="card">
+                    <h5 class="card-header">Settings</h5>
+                    <div class="card-body">
+                      <form action="/admin/save-settings" method="POST" enctype="multipart/form-data">
+                          <div class="mb-3">
+                              <label for="article_title" class="form-label">Website Title</label>
+                                <% if(!setting.web_title || setting.web_title.trim() === ''){ %>
+                              <input type="text" name="web_title" class="form-control" autocomplete="off" required="">
+                                <% }else{ %>
+                              <input type="text" name="web_title" value="<%= setting.web_title %>" class="form-control" autocomplete="off" required="">
+                                <% } %>
+                            </div>
+                          <div class="mb-3">
+                              <label for="website_logo" class="form-label">Upload Logo</label>
+                                <% if(setting.web_logo && setting.web_logo.trim() !== ''){ %>
+                                <img src="/Uploads/<%= setting.web_logo %>" width="100" height="100" />
+                                <% } %>
+                                <input type="file" name="web_logo" class="form-control mt-4" >
+                               
+                          </div>
+                          <div class="mb-3">
+                              <label for="footer_description" class="form-label">Footer Description</label>
+                                <% if(!setting.foot_desc || setting.foot_desc.trim() === ''){ %>
+                                <input type="text" name="foot_desc" class="form-control" autocomplete="off" required="">
+                                <% }else{ %>
+                                <input type="text" name="foot_desc" value="<%= setting.foot_desc %>" class="form-control" autocomplete="off" required="">
+                                <% } %>
+                            </div>
+                          
+                          <input type="submit" name="submit" class="btn btn-primary" value="Save" required="">
+                      </form>
+                    </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>

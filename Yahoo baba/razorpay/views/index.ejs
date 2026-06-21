@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RazorPay Payment Demo</title>
+</head>
+<body>
+    <h1>Pay with RazorPay</h1>
+    Amount : <input type="number" id="pay_amount" >
+    <button id="rz_button">Pay</button>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        document.querySelector("#rz_button").onclick = async function(){
+
+            // Create Order
+            const order = await fetch('/create-order',{
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({amount : parseInt(amount)})
+            } ).then(res => res.json())
+
+            var amount = document.querySelector('#pay_amount').value;
+            var options = {
+                key:"<%= key %>",
+                amount: parseInt(amount) * 100,
+                currency: order.currency,
+                name: "NexShop Online",
+                description: "Beuty and Health Care Product",
+                order_id: order.id,
+                handler: async function(response){
+                    console.log(response);
+                    const varify = await fetch('/verify-payment',{
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(response)
+                    });
+
+                    if(varify.ok){
+                        const paymentId = response.Razorpay_payment_id;
+                        window.location.href = `/payment-success?paymentId=${paymentId}`;
+                    }else{
+                        alert("Payment Varification Failed");
+                    }
+                },
+                // Checkout Theme Color
+                theme:{
+                    color: "#3399cc"
+                }
+            }
+
+            // Use RazorPay Library
+            const rzp1 = new Razorpay(options);
+            rzp1.open();  
+        }
+    </script>
+</body>
+</html> 

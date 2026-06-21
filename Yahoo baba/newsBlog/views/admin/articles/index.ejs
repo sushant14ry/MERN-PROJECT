@@ -1,0 +1,77 @@
+
+  <div id="admin-content">
+      <div class="container">
+          <div class="row">
+              <div class="col-md-10">
+                  <h1 class="admin-heading"><i class="fa fa-file-text"></i> All Articles</h1>
+              </div>
+              <div class="col-md-2">
+                  <a class="add-new" href="/admin/add-article">Add New Article</a>
+              </div>
+              <div class="col-md-12">
+                 <div id="ArticleTable">
+
+                 </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
+
+  
+<!-- Tabulator Js File  -->
+<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+<script>
+  const tableData = <%- JSON.stringify(articles) %>;
+
+  var table = new Tabulator("#ArticleTable", {
+    data:tableData,
+    layout:"fitColumns",
+    pagination:true,
+    paginationSize:10,
+    paginationSizeSelector:[5,10,15,20],
+    movableColumns:true,
+    resizableRows:true,
+    columns:[
+      {title:"S.No.", formatter:"rownum", width:50, align:"center", headerSort:false},
+      {title:"Title", field:"title", headerFilter:"input"},
+    //   {title:"Description", field:"content", headerFilter:"input"},
+      {title:"Categories", field:"categories.name", headerFilter:"input"},
+      {title:"Date", field:"createdAt", headerFilter:"input", 
+        formatter:function(cell, formatterParams, onRendered){
+            var date = new Date(cell.getValue());
+            return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: '2-digit' }).format(date);
+        }},
+      {title:"Author", field:"author.fullname", headerFilter:"input"},
+      {title:"Image", field:"image", headerFilter:"input",
+        formatter:function(cell, formatterParams, onRendered){
+            return `<img src="/uploads/${cell.getValue()}" class="img-thumbnail" width="100" height="100" />`;
+        }
+      },
+      {title:"Actions", formatter: function(cell, formatterParams, onRendered){
+        return `
+          <a href="/admin/update-article/${cell.getData()._id}" class="btn btn-primary col-sm"><i class='fa fa-edit'></i></a> 
+          <a onclick="deleteArticle('${cell.getData()._id}')" class="btn btn-danger col-sm"><i class='fa fa-trash-o'></i></a>
+        `
+      }},
+      
+    ]
+});
+
+// Delete Users
+async function deleteArticle(id){ 
+  try {
+    if(confirm("Are you sure to delete this Articale ?")){
+      const response = await fetch(`/admin/delete-article/${id}`, {
+          method: "DELETE",
+      });
+      if(response.ok){
+        window.location.reload();
+      }
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+</script>

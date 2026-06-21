@@ -1,0 +1,11 @@
+import React from 'react'
+
+const Divider = () => {
+  return (
+    <div>
+      <div className='border-b w-full border-gray-100 my-4' />
+    </div>
+  )
+}
+
+export default Divider

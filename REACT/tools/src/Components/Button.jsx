@@ -1,0 +1,26 @@
+const ButtonModel = {
+  primary:
+    "bg-blue-500 hover:bg-blue-600 rounded font-medium text-white px-6 py-2",
+  secondary:
+    "bg-indigo-500 hover:bg-indigo-600 rounded font-medium text-white px-6 py-2",
+  danger:
+    "bg-rose-500 hover:bg-rose-600 rounded font-medium text-white px-6 py-2",
+  warning:
+    "bg-amber-500 hover:bg-amber-600 rounded font-medium text-white px-6 py-2",
+  dark: "bg-zinc-500 hover:bg-zinc-600 rounded font-medium text-white px-6 py-2",
+  success:
+    "bg-green-500 hover:bg-green-600 rounded font-medium text-white px-6 py-2",
+  info: "bg-cyan-500 hover:bg-cyan-600 rounded font-medium text-white px-6 py-2",
+  bug: "bg-pink-500 hover:bg-pink-600 rounded font-medium text-white px-6 py-2",
+};
+
+const Button = ({ children, type = "primary", onClick, icon }) => {
+  return (
+    <button onClick={onClick} className={ButtonModel[type]}>
+      <i className={`ri-${icon} mr-1`}></i>
+      {children}
+    </button>
+  );
+};
+
+export default Button;

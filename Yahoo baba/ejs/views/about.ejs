@@ -1,0 +1,36 @@
+<%- include('header')  %>
+<div class="row mb-4">
+    <div>
+        <h1><%= title  %></h1>
+        <h2></h2>
+        <p>Lorem release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p 
+</div> 
+<div class="row">
+    <div class="col-6">
+        <table class="table">
+            <% users.forEach(user => { %>
+            <tr>
+                <td><%= user.name _%></td>
+                <td><%= user.age _%></td>
+                <td><%= user.city _%></td>
+            </tr>
+            <% }) %>
+        </table>
+    </div>
+<div class="col-6">
+    <img src="images/ad.jpg" width="200" height="200"/>
+</div>
+</div>
+<div>
+    <% if(message) {%>
+        <h2><%= message  %></h2>
+    <% }else { %>
+        <pan>There is No Message.</pan>
+    <% } %>  
+        <ul>
+        <% items.forEach(item => { %>
+            <li><%= item _%></li>
+        <% }) %>
+         </ul>
+</div>
+<%- include('footer')  %>

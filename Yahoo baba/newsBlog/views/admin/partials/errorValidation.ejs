@@ -1,0 +1,7 @@
+<% if (errors.length > 0) { %>
+    <div class="alert alert-danger mt-3">
+    <% errors.forEach(error => { %>
+        <li><%= error.msg %></li>
+    <% }); %>
+    </div>
+<% } %>

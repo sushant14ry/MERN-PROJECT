@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>
+      <% if(setting.web_title && setting.web_title.trim() !== '' ){ %>
+            <%= setting.web_title %>
+        <% } else { %>
+            Nexshop
+        <% } %>
+    </title>
+    <!-- Bootstrap -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icon -->
+    <link rel="stylesheet" href="/css/font-awesome.css">
+    <!-- Custom stlylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<!-- HEADER -->
+<div id="header">
+    <!-- container -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <!-- LOGO -->
+            <div class="col-md-3">
+            <% if(setting.web_logo && setting.web_title.trim() !== '' ){ %>
+                <a href="/" id="logo"><img src="/Uploads/<%= setting.web_logo %>" alt="" /></a>
+            <% } else { %>
+                <a href="/" id="logo"><img src="/images/news.jpg" alt="" />Nexshop Online </a>
+            <% } %>
+            </div>
+            <!-- /LOGO -->
+        </div>
+    </div>
+</div>
+<!-- /HEADER -->
+<!-- Menu Bar -->
+<div id="menu-bar">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul class='menu'>
+          <li><a href='/'>Home</a></li>
+          <% categories.forEach((category) => { %>
+          <li><a href='/categories/<%= category.slug %>'><%= category.name  %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /Menu Bar -->
+
+  <div id="main-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8">
+          <!-- post-container -->
+          <%- body %>
+          <!-- /post-container -->
+        </div>
+        <!-- sidebar -->
+        <%- include('partials/sidebar')  %>
+        <!-- /sidebar -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section Start  -->
+  <div id ="footer">
+      <div class="container">
+          <div class="row">
+              <div class="col-md-12">
+                <% if(setting.foot_desc && setting.foot_desc.trim() !== '' ){ %>
+                   <span><%= setting.foot_desc %></a></span>
+                <% } else { %>
+                   <span>© Copyright 2025 News | Powered by <a href="http://www.yahubaba.com/">Sushant Chaudhary</a></span>
+                <% } %>
+              </div>  
+          </div>
+      </div>
+  </div>
+</body>
+</html>

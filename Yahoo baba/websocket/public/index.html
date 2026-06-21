@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <title>Chatting App</title>
+<body>
+    <h1>Chatting App</h1>
+        <uL id="message"></uL>
+    <hr>
+    <form id="form" action="" method="post">
+        <label>Message</label>
+        <input type="text" id="input" autocomplete="off"  />
+        <button id="sendbtn">Send</button>
+        <button id="disconnectbtn">disconnect</button>
+    </form>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // new Socket Connection
+        const socket = io();
+
+        const input = document.querySelector('#input');
+        const btn = document.querySelector('#sendbtn');
+        const disconnectbtn = document.querySelector('#disconnectbtn');
+
+        btn.onclick = (e)=>{
+            e.preventDefault();
+            socket.emit('message', input.value.trim());
+            input.value = '';
+        }
+        disconnectbtn.onclick = (e)=>{
+            e.preventDefault();
+            if(socket.connected){
+                disconnectbtn.innerText = 'connect';
+                socket.disconnect();
+            }else{
+                disconnectbtn.innerText = 'disconnect';
+                socket.connect();
+            }
+        }
+        socket.on('message', (msg)=>{
+            const li = document.createElement('li');
+            li.innerText = msg;
+            document.querySelector('#message').appendChild(li);
+        })
+
+    </script>
+</body>
+</html>
